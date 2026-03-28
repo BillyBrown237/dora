@@ -67,15 +67,15 @@
         }
 
         tbody.innerHTML = rows.map(function (a) {
-            var entree  = a.heure_entree ? a.heure_entree.slice(0, 5) : '—';
-            var sortie  = a.heure_sortie ? a.heure_sortie.slice(0, 5) : '—';
+            var entree  = (a.statut !== 'Absent' && a.heure_entree) ? a.heure_entree.slice(0, 5) : '—';
+            var sortie  = (a.statut !== 'Absent' && a.heure_sortie) ? a.heure_sortie.slice(0, 5) : '—';
 
             return '<tr>'
                 + '<td>' + esc(a.employe_nom) + '</td>'
                 + '<td>' + esc(a.date) + '</td>'
                 + '<td>' + entree + '</td>'
                 + '<td>' + sortie + '</td>'
-                + '<td>' + duration(a) + '</td>'
+                + '<td>' + (a.statut === 'Absent' ? '—' : duration(a)) + '</td>'
                 + '<td><span class="' + statusBadge(a.statut) + '">' + esc(a.statut) + '</span></td>'
                 + '<td>' + esc(a.notes || '—') + '</td>'
                 + '<td class="actions">'

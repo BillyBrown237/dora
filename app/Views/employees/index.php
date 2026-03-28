@@ -95,7 +95,7 @@ use App\Middleware\Auth;
                     <input type="date" id="emp-date_fin_contrat" class="input">
                 </div>
                 <div class="form-group">
-                    <label for="emp-salaire">Salaire (€)</label>
+                    <label for="emp-salaire">Salaire (XAF)</label>
                     <input type="number" id="emp-salaire" class="input" step="0.01">
                 </div>
                 <div class="form-group">
