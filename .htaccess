@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /dora/
+
+# Block direct access to internals
+RewriteRule ^app/    - [F,L]
+RewriteRule ^config/ - [F,L]
+RewriteRule ^database/ - [F,L]
+
+# Allow assets through
+RewriteRule ^assets/ - [L]
+
+# Everything else → front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
